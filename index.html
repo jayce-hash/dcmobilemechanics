@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DC Mobile Mechanic Services | Benbrook, TX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1E293B;
+            --accent-color: #F97316;
+            --light-bg: #F8FAFC;
+            --text-color: #334155;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--light-bg);
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+        }
+
+        /* Navbar */
+        header {
+            background-color: var(--primary-color);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 41, 59, 0.85), rgba(30, 41, 59, 0.85)), url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            color: var(--white);
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 20px;
+            max-width: 800px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #EA580C;
+            transform: translateY(-2px);
+        }
+
+        /* Section Global */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* About Section */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #475569;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Services Section */
+        .services {
+            background-color: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--light-bg);
+            padding: 40px 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-bottom: 4px solid var(--accent-color);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* Location & Hours Section */
+        .info-section {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .info-section .section-title {
+            color: var(--white);
+        }
+
+        .info-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            justify-content: space-around;
+        }
+
+        .info-box {
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .info-box h3 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .closed {
+            color: #ef4444;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0F172A;
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer p {
+            color: #94A3B8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .about-container {
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            nav ul {
+                display: none; /* Can be replaced with a hamburger menu */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo"><i class="fa-solid fa-wrench"></i> DC Mobile <span>Mechanic</span></a>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#hours">Hours & Location</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Mobile Auto Repair That Comes To You</h1>
+        <p>Top quality automotive services at a fraction of the dealer cost. We proudly serve the Benbrook area with reliable, expert care wherever you are.</p>
+        <a href="#contact" class="btn">Set Your Appointment Now</a>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Our Business</h2>
+        <div class="about-container">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mechanic working on an engine">
+            </div>
+            <div class="about-text">
+                <h3>Family Owned & Operated</h3>
+                <p>DC Mobile Mechanic Services is a family-owned and operated company deeply committed to keeping our community safely on the road.</p>
+                <p>We pride ourselves on bringing you top-quality services—from complex engine and A/C repairs to routine preventative maintenance and brakes—all at a fraction of the dealer cost. Skip the tow truck and the waiting room; let our experts come directly to you.</p>
+                <a href="#services" class="btn" style="margin-top: 15px;">View Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fa-solid fa-car-battery"></i>
+                <h3>Vehicle Battery Testing</h3>
+                <p>Fast and accurate battery testing and replacement to ensure your car starts every time.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-stethoscope"></i>
+                <h3>Auto Diagnosis</h3>
+                <p>Check engine light on? We provide thorough auto inspections and accurate diagnostics.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-snowflake"></i>
+                <h3>A/C Repair</h3>
+                <p>Stay cool in the Texas heat with our comprehensive air conditioning repair services.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-cogs"></i>
+                <h3>Engine Repair</h3>
+                <p>From minor fixes to major overhauls, our experienced mechanics handle it all.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-car-side"></i>
+                <h3>Brake Services</h3>
+                <p>Complete brake inspections, pad replacements, and rotor resurfacing for your safety.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-oil-can"></i>
+                <h3>Routine Maintenance</h3>
+                <p>Oil changes, fluid checks, and preventative maintenance to extend your vehicle's life.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="hours" class="info-section">
+        <h2 class="section-title">Hours & Location</h2>
+        <div class="info-container">
+            <div class="info-box">
+                <h3><i class="fa-solid fa-map-location-dot"></i> Service Area</h3>
+                <p style="margin-bottom: 20px; color: #cbd5e1;">We are a fully mobile operation, bringing our tools and expertise directly to your driveway, office, or roadside emergency.</p>
+                <h4 style="font-size: 1.2rem; margin-bottom: 10px;">Proudly Serving:</h4>
+                <p style="font-size: 1.1rem; font-weight: 600; color: var(--white);">📍 The Benbrook Area</p>
+                <br>
+                <a href="tel:5555555555" class="btn" style="width: 100%; text-align: center;">Call to Book</a>
+            </div>
+
+            <div class="info-box">
+                <h3><i class="fa-solid fa-clock"></i> Business Hours</h3>
+                <ul class="hours-list">
+                    <li><span>Monday</span> <span>Open 24 Hours</span></li>
+                    <li><span>Tuesday</span> <span>Open 24 Hours</span></li>
+                    <li><span>Wednesday</span> <span>Open 24 Hours</span></li>
+                    <li><span>Thursday</span> <span>Open 24 Hours</span></li>
+                    <li><span>Friday</span> <span>Open 24 Hours</span></li>
+                    <li><span>Saturday</span> <span>12:00 AM - 11:30 PM</span></li>
+                    <li><span>Sunday</span> <span class="closed">Closed</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 DC Mobile Mechanic Services. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
